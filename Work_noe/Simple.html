@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- HTML基础知识点：DOCTYPE声明定义文档类型，告诉浏览器使用HTML5标准解析文档 -->
+<html lang="en">
+<!-- HTML基础知识点：html标签是HTML文档的根元素，lang属性指定文档主要语言为英语 -->
+<head>
+    <!-- HTML基础知识点：meta charset定义文档字符编码为UTF-8，确保正确显示各种字符 -->
+    <meta charset="UTF-8">
+    <!-- HTML基础知识点：viewport meta标签用于移动设备，控制页面缩放和布局 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- HTML基础知识点：title标签定义浏览器标签页上显示的标题 -->
+    <title>Vue 3 Simple Component</title>
+</head>
+<!-- Vue 3知识点：使用importmap特性定义模块映射，简化模块导入路径 -->
+<script type="importmap">
+      {
+        "imports": {
+          "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+        }
+      }
+    </script>
+
+    <!-- Vue 3知识点：使用ES模块语法(type='module')导入Vue组件 -->
+    <script type="module">
+        // Vue 3知识点：从Vue库中导入createApp和ref函数
+        // Composition API是Vue 3的核心特性，相比Options API更灵活
+        import { createApp, ref } from 'vue'
+
+        // Vue 3知识点：直接在JS中定义子组件
+        // 组件是Vue应用的基本构建块，可复用、可组合
+        const TodoItem = {
+            // Vue 3知识点：props用于接收父组件传入的数据，实现组件通信
+            props: ['todo'], // 接收父组件传来的 todo 属性
+            // Vue 3知识点：使用模板字符串定义组件的HTML结构
+            // 模板语法支持数据绑定和指令
+            template: `<li>{{ todo.text }}</li>` // 使用模板字符串定义 HTML 结构
+        }
+
+        // Vue 3知识点：创建Vue应用实例
+        // createApp是Vue 3创建应用的入口函数
+        const app = createApp({
+            // Vue 3知识点：components选项用于注册子组件
+            // 注册后可在模板中使用该组件
+            components: {
+                TodoItem  // 注册子组件
+            },
+            // Vue 3知识点：setup()是Composition API的入口函数
+            // 替代了Options API中的data、methods等选项
+            setup() {
+                // Vue 3知识点：ref()创建响应式引用，用于基本类型值
+                // 当ref值改变时，视图会自动更新（响应式系统）
+                const groceryList = ref([
+                    { id: 0, text: 'Vegetables' },
+                    { id: 1, text: 'Cheese' },
+                    { id: 2, text: 'Whatever else humans are supposed to eat' }
+                ])
+                
+                return {
+                    groceryList
+                }
+            }
+        })
+        
+        // Vue 3知识点：mount()方法将Vue应用挂载到指定DOM元素
+        // #app是挂载点，Vue将控制这个元素及其子元素
+        app.mount('#app')
+    </script>
+<body>
+    <!-- Vue 3知识点：挂载点，Vue应用将控制这个元素及其子元素 -->
+    <div id="app">
+        <!-- Vue 3知识点：有序列表元素 -->
+        <ol>
+            <!-- Vue 3知识点：v-for指令用于循环渲染列表
+                 :key用于给每个项提供唯一标识，帮助Vue高效更新DOM -->
+            <todo-item
+                v-for="item in groceryList"
+                :todo="item"
+                :key="item.id"
+            ></todo-item>
+        </ol>
+    </div>
+</body>
+</html>

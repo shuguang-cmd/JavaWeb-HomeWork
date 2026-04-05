@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- HTML基础知识点：DOCTYPE声明定义文档类型，告诉浏览器使用HTML5标准解析文档 -->
+<html lang="en">
+<!-- HTML基础知识点：html标签是HTML文档的根元素，lang属性指定文档主要语言为英语 -->
+<head>
+    <!-- HTML基础知识点：meta charset定义文档字符编码为UTF-8，确保正确显示各种字符 -->
+    <meta charset="UTF-8">
+    <!-- HTML基础知识点：viewport meta标签用于移动设备，控制页面缩放和布局 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- HTML基础知识点：title标签定义浏览器标签页上显示的标题 -->
+    <title>While_and_state</title>
+</head>
+<!-- Vue 3知识点：使用importmap特性定义模块映射，简化模块导入路径 -->
+<script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+    }
+  }
+</script>
+<!-- Vue 3知识点：使用ES模块语法(type='module')导入Vue组件 -->
+<script type = 'module'>
+     // Vue 3知识点：从Vue库中导入createApp和ref函数
+     import {createApp , ref} from 'vue'
+     // Vue 3知识点：createApp创建Vue应用实例
+     const app = createApp({
+        // Vue 3知识点：setup()是Composition API的入口函数
+        setup(){
+             // Vue 3知识点：ref()创建布尔类型的响应式数据
+             const show = ref(true)
+             // Vue 3知识点：ref()创建数组类型的响应式数据
+             const list = ref([1,2,3])
+             // Vue 3知识点：setup函数返回响应式数据，供模板使用
+             return {
+                show,
+                list
+             }
+        }
+     })
+     // Vue 3知识点：mount()方法将Vue应用挂载到指定DOM元素
+     app.mount('#app')
+</script>
+<body>
+    <!-- Vue 3知识点：挂载点，Vue应用将控制这个元素及其子元素 -->
+    <div id='app'>
+        <!-- Vue 3知识点：@click指令绑定点击事件，直接修改响应式数据 -->
+        <button @click="show = !show">
+            Toggle list
+        </button>
+        <!-- Vue 3知识点：调用数组push方法修改响应式数组 -->
+        <button @click="list.push(list.length+1)">
+            Push Number
+        </button>
+        <!-- Vue 3知识点：调用数组reverse方法修改响应式数组 -->
+        <button @click="list.reverse()">
+            Reverse list
+        </button>
+
+        <!-- Vue 3知识点：v-if指令根据条件渲染元素
+             当show为true且list不为空时显示列表 -->
+        <ul v-if="show && list.length">
+            <!-- Vue 3知识点：v-for指令循环渲染数组元素
+                 item of list表示遍历list数组 -->
+            <li v-for="item of list">{{item}}</li>
+        </ul>
+        <!-- Vue 3知识点：v-else-if指令提供额外的条件渲染分支
+             当list不为空但被隐藏时显示提示 -->
+        <p v-else-if="list.length">
+            List is not empty , but hidden.
+        </p>
+        <!-- Vue 3知识点：v-else指令提供默认的条件渲染分支
+             当list为空时显示提示 -->
+        <p v-else>
+            List is empty.
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- HTML基础知识点：DOCTYPE声明定义文档类型，告诉浏览器使用HTML5标准解析文档 -->
+<html lang="en">
+<!-- HTML基础知识点：html标签是HTML文档的根元素，lang属性指定文档主要语言为英语 -->
+<head>
+    <!-- HTML基础知识点：meta charset定义文档字符编码为UTF-8，确保正确显示各种字符 -->
+    <meta charset="UTF-8">
+    <!-- HTML基础知识点：viewport meta标签用于移动设备，控制页面缩放和布局 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- HTML基础知识点：title标签定义浏览器标签页上显示的标题 -->
+    <title>Attribute</title>
+</head>
+<!-- Vue 3知识点：使用importmap特性定义模块映射，简化模块导入路径 -->
+<script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+    }
+  }
+</script>
+<!-- Vue 3知识点：使用ES模块语法(type='module')导入Vue组件 -->
+<script type = 'module'>
+    // Vue 3知识点：从Vue库中导入createApp和ref函数
+    // Composition API是Vue 3的核心特性，相比Options API更灵活
+    import {createApp , ref} from 'vue'
+
+    // Vue 3知识点：createApp创建Vue应用实例
+    const app = createApp({
+        // Vue 3知识点：setup()是Composition API的入口函数，替代了Options API中的data、methods等选项
+        setup(){
+            // Vue 3知识点：ref()创建响应式引用，用于基本类型值
+            // 当ref值改变时，视图会自动更新（响应式系统）
+            const message = ref('hello world!')
+            const isRed = ref(true)
+            const activeColor = ref('green')
+
+            // Vue 3知识点：定义方法用于切换isRed的值
+            // 通过.value访问和修改ref的值
+            function toggleRed(){
+                isRed.value = !isRed.value
+            }
+
+            // Vue 3知识点：定义方法用于切换color的值
+            function toggleColor(){
+                activeColor.value = activeColor.value === 'green' ? 'blue' : 'green'
+            }
+
+            // Vue 3知识点：setup函数必须返回对象，其中的属性和方法可在模板中使用
+            return {
+                message,
+                isRed,
+                activeColor,
+                toggleRed,
+                toggleColor
+            }
+        }
+    })
+
+    // Vue 3知识点：mount()方法将Vue应用挂载到指定DOM元素
+    app.mount('#app')
+</script>
+<body>
+    <!-- Vue 3知识点：挂载点，Vue应用将控制这个元素及其子元素 -->
+    <div id = "app">
+        <!-- Vue 3知识点：动态属性绑定，使用:title="expression"语法
+             当message变化时，title属性会自动更新（响应式属性绑定） -->
+        <p>
+            <span :title = "message"> Hover your mouse over me for a few 
+            seconds to see my dynamically bound title!</span>
+        </p>
+        <!-- Vue 3知识点：动态class绑定，:class="{className: condition}"
+             当isRed为true时添加red类，否则移除（动态class绑定） -->
+        <p :class = "{red: isRed}" @click = "toggleRed">
+             This should be red... but click me to toggle it.
+        </p>
+        <!-- Vue 3知识点：动态style绑定，:style="{property: value}"
+             直接绑定内联样式，color变化时样式自动更新（动态style绑定） -->
+        <p :style="{ color: activeColor }"  @click="toggleColor">
+            This should be green, and should toggle between green and blue on click.
+        </p>
+    </div>
+</body>
+    <!-- CSS知识点：定义red类，用于控制文本颜色
+         Vue中动态class会应用此样式（CSS类选择器） -->
+    <style>
+        .red{
+            color: red;
+        }
+    </style>
+</html>

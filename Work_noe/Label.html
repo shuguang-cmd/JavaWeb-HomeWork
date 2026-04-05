@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- HTML基础知识点：DOCTYPE声明定义文档类型，告诉浏览器使用HTML5标准解析文档 -->
+<html lang="en">
+<!-- HTML基础知识点：html标签是HTML文档的根元素，lang属性指定文档主要语言为英语 -->
+<head>
+    <!-- HTML基础知识点：meta charset定义文档字符编码为UTF-8，确保正确显示各种字符 -->
+    <meta charset="UTF-8">
+    <!-- HTML基础知识点：viewport meta标签用于移动设备，控制页面缩放和布局 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- HTML基础知识点：title标签定义浏览器标签页上显示的标题 -->
+    <title>Label</title>
+</head>
+<!-- Vue 3知识点：使用importmap特性定义模块映射，简化模块导入路径 -->
+<script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+    }
+  }
+</script>
+<!-- Vue 3知识点：使用ES模块语法(type='module')导入Vue组件 -->
+<script type="module">
+    // Vue 3知识点：从Vue库中导入createApp和ref函数
+    import {createApp , ref} from 'vue'
+    // Vue 3知识点：createApp创建Vue应用实例
+    const app = createApp({
+        // Vue 3知识点：setup()是Composition API的入口函数
+        setup(){
+            // Vue 3知识点：v-model双向绑定的文本输入框
+            const text = ref('Edit me')
+            // Vue 3知识点：v-model双向绑定的单个复选框
+            const checked = ref(true)
+            // Vue 3知识点：v-model双向绑定的多个复选框（数组）
+            const checkedNames = ref(['Jack'])
+            // Vue 3知识点：v-model双向绑定的单选按钮
+            const picked = ref('One')
+            // Vue 3知识点：v-model双向绑定的下拉选择框
+            const selected = ref('A')
+            // Vue 3知识点：v-model双向绑定的多选下拉框
+            const multiSelected = ref(['A'])
+            // Vue 3知识点：setup函数返回所有响应式数据
+            return {
+                text,
+                checked,
+                checkedNames,
+                picked,
+                selected,
+                multiSelected
+            }
+        }
+    })
+
+    // Vue 3知识点：mount()方法将Vue应用挂载到指定DOM元素
+    app.mount('#app')
+</script>
+<body>
+    <!-- Vue 3知识点：挂载点，Vue应用将控制这个元素及其子元素 -->
+    <div id="app">
+         <h2>Text Input</h2>
+         <!-- Vue 3知识点：v-model实现文本输入框与数据的双向绑定 -->
+         <input v-model="text">
+         <!-- Vue 3知识点：Mustache语法显示文本输入框的值 -->
+         <p>{{text}}</p>
+
+         <h2>Checkbox</h2>
+         <!-- Vue 3知识点：v-model实现单个复选框与布尔值的双向绑定 -->
+         <input type="checkbox" id="checkbox" v-model="checked">
+         <label for="checkbox">Checked:{{checked}}</label>
+
+         <h2>Multi Checkbox</h2>
+        <!-- Vue 3知识点：v-model实现多个复选框与数组的双向绑定
+             选中的值会添加到checkedNames数组中 -->
+        <input type="checkbox" id="jack" value="Jack" v-model="checkedNames">
+        <label for="jack">Jack</label>
+        <input type="checkbox" id="john" value="John" v-model="checkedNames">
+        <label for="john">John</label>
+        <input type="checkbox" id="mike" value="Mike" v-model="checkedNames">
+        <label for="mike">Mike</label>
+        <!-- Vue 3知识点：显示选中的复选框值 -->
+        <p>Checked names: {{ checkedNames }}</p>
+
+        <h2>Radio</h2>
+        <!-- Vue 3知识点：v-model实现单选按钮组与单一值的双向绑定 -->
+        <input type="radio" id="one" value="One" v-model="picked">
+        <label for="one">One</label>
+        <br>
+        <input type="radio" id="two" value="Two" v-model="picked">
+        <label for="two">Two</label>
+        <p>Picked: {{ picked }}</p>
+
+        <h2>Select</h2>
+        <!-- Vue 3知识点：v-model实现下拉选择框与单一值的双向绑定 -->
+        <select v-model="selected">
+            <option disabled value="">Please select one</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+        <p>Selected: {{ selected }}</p>
+
+        <h2>Multi Select</h2>
+        <!-- Vue 3知识点：v-model实现多选下拉框与数组的双向绑定 -->
+        <select v-model="multiSelected" multiple style="width:100px">
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+        <p>Selected: {{ multiSelected }}</p>
+
+    </div>
+</body>
+</html>

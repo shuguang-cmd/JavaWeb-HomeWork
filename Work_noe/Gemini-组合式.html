@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 组合式 API 示例</title>
+    <!-- 引入 Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f0f2f5; }
+        #app { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #42b883; padding-bottom: 10px; }
+        .card { border: 1px solid #eee; padding: 15px; margin: 10px 0; border-radius: 6px; display: flex; align-items: center; gap: 10px; transition: background 0.3s; }
+        .card:hover { background: #f9f9f9; }
+        .completed { text-decoration: line-through; color: #888; }
+        .input-group { margin-bottom: 20px; }
+        input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 250px; }
+        button { padding: 8px 15px; background: #42b883; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 5px; }
+        button:hover { background: #33a06f; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+
+        <!-- 输入区域 -->
+        <div class="input-group">
+            <input 
+                type="text"
+                v-model="newTask" 
+                @keyup.enter="addTask" 
+                placeholder="添加新任务..."
+            >
+            <button @click="addTask">添加</button>
+        </div>
+
+        <!-- 列表区域 -->
+        <div v-if="tasks.length > 0">
+            <div 
+                v-for="(task, index) in tasks" 
+                :key="index"
+                class="card"
+            >
+                <input type="checkbox" v-model="task.done">
+                <span :class="{ completed: task.done }">{{ task.text }}</span>
+            </div>
+        </div>
+        <p v-else>暂无任务，请添加。</p>
+
+        <hr>
+        <p>统计：已完成 {{ completedCount }} / 总计 {{ tasks.length }}</p>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                // 1. 响应式状态 (State)
+                const title = ref('我的待办清单');
+                const newTask = ref('');
+                const tasks = ref([
+                    { text: '学习 Vue 3 组合式 API', done: true },
+                    { text: '编写 HTML 示例代码', done: false }
+                ]);
+
+                // 2. 计算属性 (Computed)
+                const completedCount = computed(() => {
+                    return tasks.value.filter(t => t.done).length;
+                });
+
+                // 3. 方法 (Methods)
+                const addTask = () => {
+                    if (newTask.value.trim()) {
+                        tasks.value.push({
+                            text: newTask.value,
+                            done: false
+                        });
+                        newTask.value = ''; // 清空输入框
+                    }
+                };
+
+                // 4. 生命周期钩子 (Lifecycle Hooks)
+                onMounted(() => {
+                    console.log('Vue 实例已挂载');
+                });
+
+                // 必须返回给模板使用
+                return {
+                    title,
+                    newTask,
+                    tasks,
+                    completedCount,
+                    addTask
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
